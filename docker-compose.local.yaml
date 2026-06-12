@@ -1,0 +1,14 @@
+services:
+  frontend:
+    ports:
+      - "${FRONTEND_PORT:-81}:80"
+
+  backend:
+    ports:
+      - "${API_PORT:-3000}:3000"
+    environment:
+      DB_SYNC: "true"
+
+  db:
+    ports:
+      - "${DB_PORT:-5432}:5432"

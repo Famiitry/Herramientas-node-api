@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api'
+const defaultApiUrl = typeof window === 'undefined' ? 'http://localhost:3000' : window.location.origin
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim() || defaultApiUrl
+const API_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl.replace(/\/$/, '')}/api`
 
 type RequestOptions = RequestInit & {
   auth?: boolean

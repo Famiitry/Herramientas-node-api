@@ -49,4 +49,8 @@ const generateToken = (payload) => {
   return jwt.sign(payload, getJwtSecret(), { expiresIn: JWT_EXPIRES_IN });
 };
 
-module.exports = { authenticate, authorize, generateToken, JWT_SECRET };
+const verifyToken = (token) => {
+  return jwt.verify(token, getJwtSecret());
+};
+
+module.exports = { authenticate, authorize, generateToken, verifyToken, JWT_SECRET };

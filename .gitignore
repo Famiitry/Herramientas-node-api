@@ -6,3 +6,5 @@ node_modules/
 backend.err.log
 backend.log
 *.log
+COOLIFY_DEPLOY.md
+DOCKER.md

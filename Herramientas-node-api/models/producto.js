@@ -24,7 +24,7 @@ const Producto = sequelize.define('Producto', {
   },
   categoriaId: {
     type: DataTypes.INTEGER,
-    allowNull: false
+    allowNull: true
   }
 }, {
   tableName: 'producto',

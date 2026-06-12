@@ -33,7 +33,7 @@ function getErrorMessage(error: unknown) {
 }
 
 function getCurrentPath() {
-  return window.location.pathname === '/' ? '/dashboard' : window.location.pathname
+  return window.location.pathname === '/' ? '/inventario' : window.location.pathname
 }
 
 function usePath() {
@@ -213,7 +213,7 @@ function LoginPage() {
 
     try {
       await login(form)
-      navigate('/dashboard', true)
+      navigate('/inventario', true)
     } catch (err) {
       setError(getErrorMessage(err))
     } finally {
@@ -276,7 +276,7 @@ function RegisterPage() {
 
     try {
       await register(form)
-      navigate('/dashboard', true)
+      navigate('/inventario', true)
     } catch (err) {
       setError(getErrorMessage(err))
     } finally {
@@ -732,7 +732,7 @@ function AppRoutes() {
   useEffect(() => {
     if (loading) return
     if (!user && path !== '/login' && path !== '/register') navigate('/login', true)
-    if (user && (path === '/login' || path === '/register')) navigate('/dashboard', true)
+    if (user && (path === '/login' || path === '/register')) navigate('/inventario', true)
   }, [loading, navigate, path, user])
 
   if (loading) return <LoadingScreen />
